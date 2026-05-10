@@ -326,10 +326,10 @@
         <div class="cp-status-note" id="cp-status-note"></div>
         <div class="cp-divider"></div>
         <div class="cp-footer-links">
-          <a href="https://forms.gle/contextpulse-feedback" target="_blank" rel="noopener noreferrer">Something broken?</a>
+          <a href="https://github.com/sameerranjanjha/contextpulse/issues/new" target="_blank" rel="noopener noreferrer">Something broken?</a>
           <span class="cp-sep">·</span>
           <span id="cp-donate-link" style="display:none">
-            <a href="https://buymeacoffee.com/contextpulse" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
+            <a href="https://github.com/sponsors/sameerranjanjha" target="_blank" rel="noopener noreferrer">☕ Support on GitHub</a>
           </span>
         </div>
         <div class="cp-footer-privacy">🔒 All local. Analyses your chat thread — nothing leaves your browser.</div>
