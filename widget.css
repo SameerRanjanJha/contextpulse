@@ -1,0 +1,198 @@
+/* ContextPulse — Widget Styles */
+/* Injected into chatgpt.com. Uses isolated class names to avoid conflicts. */
+
+/* No external font imports — system fonts only to avoid third-party network requests */
+
+#cp-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  user-select: none;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.18));
+}
+
+/* ── Chip (always visible) ── */
+
+#cp-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #18181b;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 7px 13px 7px 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+#cp-chip:hover {
+  background: #27272a;
+  border-color: rgba(255,255,255,0.18);
+}
+
+#cp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  transition: background 0.4s ease;
+  box-shadow: 0 0 6px currentColor;
+}
+
+#cp-label {
+  color: #e4e4e7;
+  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+#cp-chevron {
+  color: #71717a;
+  font-size: 10px;
+  margin-left: 2px;
+  transition: transform 0.15s;
+}
+
+/* ── Expanded panel ── */
+
+#cp-expanded {
+  margin-top: 8px;
+  background: #18181b;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-width: 240px;
+  animation: cp-slide-in 0.18s ease;
+}
+
+@keyframes cp-slide-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+}
+
+.cp-model-row {
+  margin-bottom: 4px;
+}
+
+.cp-key {
+  color: #71717a;
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.cp-val {
+  color: #e4e4e7;
+  font-family: ui-monospace, "Cascadia Code", "Fira Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+#cp-model-name {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.cp-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 8px 0;
+}
+
+/* ── Progress bar ── */
+
+.cp-bar-track {
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 100px;
+  margin: 8px 0 10px;
+  overflow: hidden;
+}
+
+.cp-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: #22c55e;
+  transition: width 0.6s ease, background 0.4s ease;
+  width: 0%;
+}
+
+/* ── Partial-read warning (long / virtualised threads) ── */
+
+.cp-partial-note {
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
+  margin-bottom: 6px;
+}
+
+/* ── Status note ── */
+
+.cp-status-note {
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: #a1a1aa;
+}
+
+.cp-note-healthy {
+  background: rgba(34, 197, 94, 0.08);
+  color: #86efac;
+}
+
+.cp-note-thinning {
+  background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
+}
+
+.cp-note-critical {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+/* ── Footer ── */
+
+.cp-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.cp-footer-links a {
+  color: #71717a;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.cp-footer-links a:hover {
+  color: #a1a1aa;
+}
+
+.cp-sep {
+  color: #3f3f46;
+  font-size: 11px;
+}
+
+.cp-footer-privacy {
+  color: #3f3f46;
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+}

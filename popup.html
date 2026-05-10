@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextPulse</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      background: #0f0f11;
+      color: #e4e4e7;
+      /* System font stack — no external network requests */
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: linear-gradient(135deg, #18181b 0%, #0f0f11 100%);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .logo-pulse {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .logo-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f4f4f5;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-version {
+      font-size: 10px;
+      color: #52525b;
+      font-family: 'IBM Plex Mono', monospace;
+      margin-left: auto;
+    }
+
+    .tagline {
+      font-size: 11.5px;
+      color: #71717a;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* Status section */
+    .section {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: #52525b;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .status-key {
+      color: #71717a;
+      font-size: 12px;
+    }
+
+    .status-val {
+      font-family: ui-monospace, "Cascadia Code", "Fira Mono", monospace;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
+    .health-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .health-badge.healthy  { background: rgba(34,197,94,0.12);  color: #86efac; }
+    .health-badge.thinning { background: rgba(245,158,11,0.12); color: #fcd34d; }
+    .health-badge.critical { background: rgba(239,68,68,0.12);  color: #fca5a5; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .healthy .dot  { background: #22c55e; }
+    .thinning .dot { background: #f59e0b; }
+    .critical .dot { background: #ef4444; }
+
+    .no-data {
+      color: #52525b;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    /* How it works */
+    .how-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .how-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      color: #71717a;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .how-text {
+      font-size: 11.5px;
+      color: #71717a;
+      line-height: 1.5;
+    }
+
+    /* Links */
+    .links-section {
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: #a1a1aa;
+      font-size: 12px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #e4e4e7;
+    }
+
+    .link-icon { font-size: 14px; }
+
+    .link-arrow {
+      color: #3f3f46;
+      font-size: 11px;
+    }
+
+    /* Coffee button */
+    .coffee-btn {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    .coffee-btn:hover {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 10px 20px 14px;
+      text-align: center;
+    }
+
+    .privacy-note {
+      font-size: 10.5px;
+      color: #3f3f46;
+      letter-spacing: 0.01em;
+    }
+
+    /* Not on ChatGPT notice */
+    .not-active {
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .not-active-icon { font-size: 28px; margin-bottom: 8px; }
+
+    .not-active-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #71717a;
+      margin-bottom: 4px;
+    }
+
+    .not-active-sub {
+      font-size: 11.5px;
+      color: #52525b;
+      line-height: 1.5;
+    }
+
+    .open-chatgpt {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: rgba(34,197,94,0.1);
+      color: #86efac;
+      border-radius: 100px;
+      font-size: 12px;
+      text-decoration: none;
+      border: 1px solid rgba(34,197,94,0.2);
+      transition: background 0.15s;
+    }
+
+    .open-chatgpt:hover {
+      background: rgba(34,197,94,0.16);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo-pulse">⚡</div>
+      <span class="logo-name">ContextPulse</span>
+      <span class="logo-version">v1.0.0</span>
+    </div>
+    <div class="tagline">Thread health monitor for ChatGPT.<br>Local only — nothing leaves your browser.</div>
+  </div>
+
+  <div id="active-section">
+    <div class="section">
+      <div class="section-title">Current Thread</div>
+      <div id="health-badge" class="health-badge healthy">
+        <span class="dot"></span>
+        <span id="health-label">Checking…</span>
+      </div>
+      <div class="status-row">
+        <span class="status-key">Model</span>
+        <span class="status-val" id="popup-model">—</span>
+      </div>
+      <div class="status-row">
+        <span class="status-key">Tokens used</span>
+        <span class="status-val" id="popup-tokens">—</span>
+      </div>
+      <div class="status-row">
+        <span class="status-key">Context window</span>
+        <span class="status-val" id="popup-context">—</span>
+      </div>
+      <div class="status-row">
+        <span class="status-key">Usage</span>
+        <span class="status-val" id="popup-pct">—</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">How it works</div>
+      <div class="how-item">
+        <div class="how-num">1</div>
+        <div class="how-text">Analyses your chat thread</div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">2</div>
+        <div class="how-text">Estimates tokens (~4 chars per token for English)</div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">3</div>
+        <div class="how-text">Shows a health signal so you know when to start fresh</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="not-active-section" class="not-active" style="display:none">
+    <div class="not-active-icon">💬</div>
+    <div class="not-active-title">Open ChatGPT to get started</div>
+    <div class="not-active-sub">ContextPulse works on chatgpt.com.<br>Open a conversation and the widget will appear.</div>
+    <a class="open-chatgpt" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT →</a>
+  </div>
+
+  <div class="links-section">
+    <a class="link-btn" href="https://forms.gle/contextpulse-feedback" target="_blank" rel="noopener noreferrer">
+      <span><span class="link-icon">🐛</span> &nbsp;Something broken?</span>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a class="link-btn coffee-btn" href="https://buymeacoffee.com/contextpulse" target="_blank" rel="noopener noreferrer">
+      <span><span class="link-icon">☕</span> &nbsp;Buy me a coffee</span>
+      <span class="link-arrow">↗</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    <div class="privacy-note">🔒 All processing is local. Zero data collection.</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
